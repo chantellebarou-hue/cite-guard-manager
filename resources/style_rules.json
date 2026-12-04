@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative citation and bibliography formatting rules for cite-guard-manager.",
+  "styles": {
+    "gbt7714_numeric": {
+      "display_name": "GB/T 7714—2015 顺序编码制",
+      "mode": "numeric",
+      "order_by": "appearance",
+      "in_text": {
+        "open": "[",
+        "close": "]",
+        "separator": ",",
+        "range_dash": "-",
+        "compress_min_run": 3,
+        "compress_pair": false,
+        "superscript_preferred": true,
+        "punctuation_position": "before_terminal_punct",
+        "individual_brackets_per_item": false
+      },
+      "bibliography": {
+        "number_prefix": "[",
+        "number_suffix": "] ",
+        "max_authors": 3,
+        "et_al_cjk": "等",
+        "et_al_latin": "et al.",
+        "author_separator": ", ",
+        "latin_author_format": "SURNAME_UPPER_INITIALS",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": true,
+        "include_doi": true,
+        "doi_prefix": "DOI: ",
+        "mixed_language_punct": "ascii_period_space",
+        "required_fields": {
+          "article": ["authors", "title", "venue", "year"],
+          "inproceedings": ["authors", "title", "venue", "year"],
+          "book": ["authors", "title", "publisher", "year"],
+          "thesis": ["authors", "title", "publisher", "year"],
+          "preprint": ["authors", "title", "year"],
+          "report": ["authors", "title", "year"],
+          "standard": ["title", "year"],
+          "patent": ["authors", "title", "year"],
+          "online": ["title", "url"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "issue", "pages", "doi"],
+          "inproceedings": ["pages", "doi"],
+          "book": ["address"],
+          "preprint": ["arxiv_id", "doi", "url"]
+        }
+      }
+    },
+    "gbt7714_author_year": {
+      "display_name": "GB/T 7714—2015 著者-出版年制",
+      "mode": "author_year",
+      "order_by": "author_year_cjk_first",
+      "in_text": {
+        "open": "(",
+        "close": ")",
+        "group_separator": "; ",
+        "author_year_sep": ", ",
+        "two_author_cjk": "和",
+        "two_author_latin": "and",
+        "et_al_cjk": "等",
+        "et_al_latin": "et al.",
+        "max_authors_inline": 2,
+        "disambiguate_suffix": true,
+        "punctuation_position": "before_terminal_punct"
+      },
+      "bibliography": {
+        "max_authors": 3,
+        "et_al_cjk": "等",
+        "et_al_latin": "et al.",
+        "author_separator": ", ",
+        "latin_author_format": "SURNAME_UPPER_INITIALS",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": true,
+        "include_doi": true,
+        "doi_prefix": "DOI: ",
+        "required_fields": {
+          "article": ["authors", "title", "venue", "year"],
+          "inproceedings": ["authors", "title", "venue", "year"],
+          "book": ["authors", "title", "publisher", "year"],
+          "preprint": ["authors", "title", "year"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "issue", "pages", "doi"],
+          "inproceedings": ["pages", "doi"]
+        }
+      }
+    },
+    "apa7": {
+      "display_name": "APA 7th Edition",
+      "mode": "author_year",
+      "order_by": "alphabetical",
+      "in_text": {
+        "open": "(",
+        "close": ")",
+        "group_separator": "; ",
+        "author_year_sep": ", ",
+        "two_author_paren": " & ",
+        "two_author_narrative": " and ",
+        "et_al_cjk": "等",
+        "et_al_latin": "et al.",
+        "max_authors_inline": 2,
+        "disambiguate_suffix": true,
+        "punctuation_position": "before_terminal_punct"
+      },
+      "bibliography": {
+        "max_authors": 20,
+        "ellipsis_after": 19,
+        "author_separator": ", ",
+        "last_author_prefix": "& ",
+        "latin_author_format": "SURNAME_COMMA_INITIALS_DOT",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": false,
+        "include_doi": true,
+        "doi_prefix": "https://doi.org/",
+        "italicize_venue": true,
+        "italicize_volume": true,
+        "required_fields": {
+          "article": ["authors", "year", "title", "venue"],
+          "inproceedings": ["authors", "year", "title", "venue"],
+          "book": ["authors", "year", "title", "publisher"],
+          "preprint": ["authors", "year", "title"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "issue", "pages", "doi"],
+          "inproceedings": ["pages", "doi"]
+        }
+      }
+    },
+    "ieee": {
+      "display_name": "IEEE Numeric Style",
+      "mode": "numeric",
+      "order_by": "appearance",
+      "in_text": {
+        "open": "[",
+        "close": "]",
+        "separator": ", ",
+        "range_dash": "–",
+        "compress_min_run": 3,
+        "compress_pair": false,
+        "superscript_preferred": false,
+        "punctuation_position": "before_terminal_punct",
+        "individual_brackets_per_item": true
+      },
+      "bibliography": {
+        "number_prefix": "[",
+        "number_suffix": "] ",
+        "max_authors": 6,
+        "et_al_cjk": "et al.",
+        "et_al_latin": "et al.",
+        "author_separator": ", ",
+        "last_author_prefix": "and ",
+        "latin_author_format": "INITIALS_DOT_SURNAME",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": false,
+        "include_doi": true,
+        "doi_prefix": "doi: ",
+        "required_fields": {
+          "article": ["authors", "title", "venue", "year"],
+          "inproceedings": ["authors", "title", "venue", "year"],
+          "book": ["authors", "title", "publisher", "year"],
+          "preprint": ["authors", "title", "year"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "issue", "pages", "doi"],
+          "inproceedings": ["pages", "doi"]
+        }
+      }
+    },
+    "vancouver": {
+      "display_name": "Vancouver / NLM (ICMJE)",
+      "mode": "numeric",
+      "order_by": "appearance",
+      "in_text": {
+        "open": "[",
+        "close": "]",
+        "separator": ",",
+        "range_dash": "-",
+        "compress_min_run": 3,
+        "compress_pair": false,
+        "superscript_preferred": false,
+        "punctuation_position": "before_terminal_punct",
+        "individual_brackets_per_item": false
+      },
+      "bibliography": {
+        "number_prefix": "",
+        "number_suffix": ". ",
+        "max_authors": 6,
+        "et_al_cjk": "et al.",
+        "et_al_latin": "et al.",
+        "author_separator": ", ",
+        "latin_author_format": "SURNAME_INITIALS_NO_DOT",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": false,
+        "include_doi": true,
+        "doi_prefix": "doi:",
+        "required_fields": {
+          "article": ["authors", "title", "venue", "year"],
+          "inproceedings": ["authors", "title", "venue", "year"],
+          "book": ["authors", "title", "publisher", "year"],
+          "preprint": ["authors", "title", "year"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "issue", "pages", "doi"]
+        }
+      }
+    },
+    "nature": {
+      "display_name": "Nature Numeric Superscript",
+      "mode": "numeric",
+      "order_by": "appearance",
+      "in_text": {
+        "open": "^",
+        "close": "^",
+        "separator": ",",
+        "range_dash": "–",
+        "compress_min_run": 3,
+        "compress_pair": false,
+        "superscript_preferred": true,
+        "punctuation_position": "after_terminal_punct",
+        "individual_brackets_per_item": false
+      },
+      "bibliography": {
+        "number_prefix": "",
+        "number_suffix": ". ",
+        "max_authors": 5,
+        "et_al_cjk": "et al.",
+        "et_al_latin": "et al.",
+        "author_separator": ", ",
+        "last_author_prefix": "& ",
+        "latin_author_format": "SURNAME_COMMA_INITIALS_DOT",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": false,
+        "include_doi": true,
+        "doi_prefix": "https://doi.org/",
+        "required_fields": {
+          "article": ["authors", "title", "venue", "year"],
+          "preprint": ["authors", "title", "year"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "pages", "doi"]
+        }
+      }
+    },
+    "chicago_author_date": {
+      "display_name": "Chicago 17th Author-Date",
+      "mode": "author_year",
+      "order_by": "alphabetical",
+      "in_text": {
+        "open": "(",
+        "close": ")",
+        "group_separator": "; ",
+        "author_year_sep": " ",
+        "two_author_paren": " and ",
+        "two_author_narrative": " and ",
+        "et_al_cjk": "等",
+        "et_al_latin": "et al.",
+        "max_authors_inline": 3,
+        "disambiguate_suffix": true,
+        "punctuation_position": "before_terminal_punct"
+      },
+      "bibliography": {
+        "max_authors": 10,
+        "et_al_cjk": "等",
+        "et_al_latin": "et al.",
+        "author_separator": ", ",
+        "last_author_prefix": "and ",
+        "latin_author_format": "SURNAME_COMMA_GIVEN",
+        "cjk_author_format": "FULL_NAME",
+        "use_doc_type_tag": false,
+        "include_doi": true,
+        "doi_prefix": "https://doi.org/",
+        "required_fields": {
+          "article": ["authors", "year", "title", "venue"],
+          "book": ["authors", "year", "title", "publisher"]
+        },
+        "recommended_fields": {
+          "article": ["volume", "issue", "pages", "doi"]
+        }
+      }
+    }
+  }
+}

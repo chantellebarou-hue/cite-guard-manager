@@ -1,0 +1,9 @@
+# Core runtime requirements for cite-guard-manager:
+# NONE — all core Python scripts run strictly on Python 3.9+ standard library
+# (including .docx OOXML parsing/editing via zipfile + xml.etree.ElementTree).
+#
+# Optional system / Python tools auto-detected if present in the Harbor pinned image:
+# - pypdf / pymupdf (fitz) / pdftotext : extract text from local PDF evidence/manuscripts
+# - libreoffice (soffice) + pdftoppm   : render editable .docx to PDF/PNG inspection previews
+# - xelatex / pdflatex + pdftoppm      : compile editable .tex to PDF/PNG inspection previews
+# - pandoc                             : optional Markdown -> DOCX/PDF rendering

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CiteGuard Manager Result Contract",
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "target_style",
+    "deliverables",
+    "citation_source_map",
+    "dedup_decisions",
+    "verification_report",
+    "claim_audit",
+    "change_records",
+    "needs_human_confirmation",
+    "material_gaps",
+    "anomalies_and_failures",
+    "verification_gate"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {
+      "type": "string",
+      "enum": ["complete", "partial", "unable_to_judge", "failed"]
+    },
+    "target_style": {"type": "string"},
+    "summary": {"type": "object"},
+    "deliverables": {
+      "type": "object",
+      "required": ["editable_manuscript", "synchronized_bibliography"],
+      "properties": {
+        "editable_manuscript": {"type": ["string", "null"]},
+        "synchronized_bibliography": {"type": ["string", "null"]},
+        "exported_libraries": {"type": "array", "items": {"type": "string"}},
+        "diff_patch": {"type": ["string", "null"]},
+        "previews": {"type": "array", "items": {"type": "string"}},
+        "preview_status": {"type": "string"}
+      }
+    },
+    "source_snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "sha256", "size_bytes"]
+      }
+    },
+    "canonical_references": {"type": "array"},
+    "citation_source_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["occurrence_id", "zone", "sentence_id", "new_marker", "ref_uids"]
+      }
+    },
+    "dedup_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision_id", "decision", "raw_record_ids", "rationale"]
+      }
+    },
+    "verification_report": {"type": "object"},
+    "claim_audit": {"type": "array"},
+    "change_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change_id", "action", "locator", "before", "after", "reason"]
+      }
+    },
+    "needs_human_confirmation": {"type": "array"},
+    "material_gaps": {"type": "array"},
+    "anomalies_and_failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "code", "message"]
+      }
+    },
+    "verification_gate": {
+      "type": "object",
+      "required": ["passed", "checks_passed", "checks_total", "checks"]
+    }
+  }
+}

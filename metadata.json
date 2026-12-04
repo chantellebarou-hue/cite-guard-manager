@@ -1,0 +1,59 @@
+{
+  "name": "cite-guard-manager",
+  "version": "2.0.0",
+  "title": "Verifiable Academic Reference & Citation Management Skill",
+  "title_zh": "可核验学术参考文献与引用管理 Skill",
+  "challenge_topic": "写作04｜参考文献与引用管理",
+  "repository": "https://github.com/chantellebarou-hue/cite-guard-manager",
+  "runtime_target": "Harbor / DeepSeek Harness (/skills/weekly-skill)",
+  "python_requires": ">=3.9 (stdlib-only core; optional LibreOffice/pdftoppm/xelatex/pypdf)",
+  "execution_modes": [
+    "manuscript_and_library",
+    "library_only",
+    "draft_from_sources"
+  ],
+  "core_capabilities": [
+    "two_command_prepare_apply_workflow",
+    "claim_level_citation_placement_and_dump_splitting",
+    "ooxml_docx_inplace_run_surgery_preserving_rich_formatting",
+    "compilable_latex_cite_preservation",
+    "cascading_renumbering_and_cross_zone_sync",
+    "explainable_multiformat_deduplication_with_anti_overmerge_barriers",
+    "zero_hallucination_local_fulltext_metadata_enrichment",
+    "multi_standard_format_conversion_and_linting",
+    "auto_probed_online_crossref_and_local_source_verification",
+    "sentence_level_claim_to_evidence_consistency_audit_with_quote_guard",
+    "end_to_end_citation_traceability_matrix_and_14_point_gate"
+  ],
+  "supported_library_formats": [
+    "bibtex",
+    "ris",
+    "endnote_enw",
+    "cnki_refworks_notefirst",
+    "pubmed_nbib",
+    "csl_json",
+    "csv_tsv",
+    "jats_xml",
+    "plain_text_numbered",
+    "inline_case_or_manifest_json"
+  ],
+  "supported_manuscript_formats": [
+    "markdown",
+    "docx_ooxml",
+    "latex",
+    "plain_text",
+    "pdf_read_only"
+  ],
+  "supported_citation_styles": [
+    "gbt7714_numeric",
+    "gbt7714_author_year",
+    "apa7",
+    "ieee",
+    "vancouver",
+    "nature",
+    "chicago_author_date"
+  ],
+  "entrypoint": "SKILL.md",
+  "cli_entrypoint": "scripts/citeguard.py",
+  "license": "MIT"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Explainable multi-tier deduplication thresholds, canonical precedence weights, preprint detection patterns, and anti-overmerge guardrails.",
+  "thresholds": {
+    "title_exact_normalized": 0.98,
+    "title_strong_merge": 0.88,
+    "title_preprint_merge": 0.72,
+    "title_ambiguous_review": 0.65,
+    "title_distinct_barrier": 0.55,
+    "author_overlap_strong": 0.50,
+    "author_overlap_bilingual": 0.50,
+    "max_year_delta_same_edition": 1,
+    "max_year_delta_preprint_to_published": 3
+  },
+  "preprint_indicators": {
+    "doi_prefixes": [
+      "10.48550/arxiv",
+      "10.1101/",
+      "10.2139/ssrn",
+      "10.26434/chemrxiv",
+      "10.21203/rs.3.rs",
+      "10.31219/osf.io",
+      "10.31234/osf.io",
+      "10.20944/preprints",
+      "10.36227/techrxiv"
+    ],
+    "venue_keywords": [
+      "arxiv",
+      "biorxiv",
+      "medrxiv",
+      "chemrxiv",
+      "ssrn",
+      "research square",
+      "preprint",
+      "preprints",
+      "techrxiv",
+      "psyarxiv",
+      "socarxiv",
+      "chinaxiv",
+      "corr"
+    ]
+  },
+  "canonical_precedence_weights": {
+    "published_journal_with_doi": 100,
+    "published_conference_with_doi": 92,
+    "published_journal_no_doi": 85,
+    "published_conference_no_doi": 78,
+    "book_or_chapter": 82,
+    "thesis_or_report": 72,
+    "preprint": 45,
+    "online_or_misc": 35,
+    "unstructured_text_parse": 25
+  },
+  "source_format_trust_bonus": {
+    "jats_xml": 15,
+    "nbib": 14,
+    "csl_json": 12,
+    "bibtex": 11,
+    "ris": 11,
+    "enw": 10,
+    "cnki_refworks": 10,
+    "csv_tsv": 8,
+    "plain_text": 2
+  },
+  "anti_overmerge_policies": {
+    "block_conflicting_non_preprint_dois": true,
+    "block_same_author_same_year_distinct_title": true,
+    "flag_conference_vs_journal_extension_as_ambiguous": true,
+    "require_semantic_review_for_unlinked_bilingual_pair": true
+  }
+}
